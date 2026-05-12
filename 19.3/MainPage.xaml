@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="_19._3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+    Padding="30,0"
+    Spacing="25">
+            <Label 
+    Text="Wybierz rozmiar pizzy"
+    VerticalOptions="Center" 
+    HorizontalOptions="Center"
+    FontSize="Large"/>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15" RadioButtonGroup.GroupName="Rozmiar" RadioButtonGroup.SelectedValue="{Binding WybranyRozmiar, Mode=OneWayToSource}">
+                <RadioButton Content="Mała(25cm) - 20zł" CheckedChanged="" Value="20"/>
+                <RadioButton Content="Średnia(32cm) - 28zł" CheckedChanged="" Value="28"/>
+                <RadioButton Content="Duża(45cm) - 38zł" CheckedChanged="" Value="38"/>
+            </HorizontalStackLayout>
+            <Label 
+     Text="Wybierz rodzaj ciasta"
+     VerticalOptions="Center" 
+     HorizontalOptions="Center"
+     FontSize="Large"/>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15" RadioButtonGroup.GroupName="Ciasto" RadioButtonGroup.SelectedValue="{Binding WybraneCiasto, Mode=OneWayToSource}">
+                <RadioButton Content="Cienkie" Value="1"/>
+                <RadioButton Content="Grube" Value="2"/>
+                <RadioButton Content="Z serem w brzegu (+5zł)" Value="5"/>
+            </HorizontalStackLayout>
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Label x:Name="IloscLabel" HorizontalOptions="Center" FontSize="Large" Text="{Binding Source={x:Reference IloscStepper}, Path=Value, StringFormat='{}Ilość sztuk: {0:0}'}"/>
+                <Stepper x:Name="IloscStepper"
+          Minimum="1" 
+          Maximum="10" 
+          Value="{Binding WybranaIlosc, Mode=TwoWay}"
+          ValueChanged=""
+          HorizontalOptions="Center"/>
+                <Label
+        Text="Wybierz godzine odbioru"
+        VerticalOptions="Center" 
+        HorizontalOptions="Center"
+        FontSize="Large"/>
+                <TimePicker Format="HH:mm" x:Name="Godzina" HorizontalOptions="Center" />
+                <Label
+        x:Name="CenaLabel"
+        Text="{Binding Cena, Mode=OneWay, StringFormat='Cena: {0} zł'}"
+        HorizontalOptions="Center"
+        FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
